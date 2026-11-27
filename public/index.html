@@ -1,0 +1,41 @@
+<!doctype html><html lang="om"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sirna Yaada, Jajjabinaa, Galataa fi Komii Uummataa</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><strong>Yaada Uummataa</strong><a href="staff.html">Seensa hojjettootaa</a></header>
+<div class="wrap grid">
+<section>
+ <h1>Tajaajila mootummaa fooyyessuuf yaada kee nuuf ergi</h1>
+ <p class="lead">Yaada jajjabinaa, galata, komii ykn yaada fooyya’iinsaa waajjiraalee 16 irratti bilisaan dhiyeessi. Galmaa’uun hin barbaachisu; maqaa kee dhoksuu ni dandeessa.</p>
+ <h2>Yaada kee hordofi</h2>
+ <div class="panel"><label for="tn">Lakkoofsa hordoffii</label>
+  <div class="row"><input id="tn" type="text" placeholder="YU-XXXXXXXX"><button class="go" id="tb" style="margin:0;flex:0">Barbaadi</button></div>
+  <div id="tr" aria-live="polite"></div></div>
+ <h2>Istaatistiksii uummataa</h2>
+ <div class="panel scroll"><table id="st"><tr><th>Waajjira</th><th>Yaada</th><th>Madaallii</th></tr></table></div>
+</section>
+<section>
+<form id="f" enctype="multipart/form-data">
+ <label>Gosa yaadaa</label>
+ <div class="kinds">
+  <label style="--c:var(--green)"><input type="radio" name="kind" value="encouragement" required>Yaada Jajjabinaa<small>Hojii gaarii jajjabeessuu</small></label>
+  <label style="--c:var(--blue)"><input type="radio" name="kind" value="appreciation">Galata<small>Tajaajila gaarii galateeffachuu</small></label>
+  <label style="--c:var(--red)"><input type="radio" name="kind" value="complaint">Komii<small>Rakkoo tajaajilaa dhiyeessuu</small></label>
+  <label style="--c:var(--ochre)"><input type="radio" name="kind" value="improvement">Yaada Fooyya’iinsaa<small>Akkamitti fooyyessuun danda’ama</small></label>
+ </div>
+ <div class="row">
+  <div><label for="level">Sadarkaa waajjiraa</label><select id="level" name="level"><option value="aanaa">Aanaa</option><option value="kutaa_magaalaa">Kutaa Magaalaa</option><option value="magaalaa">Magaalaa</option></select></div>
+  <div><label for="office">Waajjira</label><select id="office" name="office_id" required></select></div>
+ </div>
+ <label for="tt">Yaadni kee maal irratti?</label>
+ <select id="tt" name="target_type"><option value="office">Tajaajila waajjiraa waliigalaa</option><option value="staff">Hojjetaa / Ogeessa</option><option value="team_leader">Team Leader</option><option value="office_head">Hogganaa waajjiraa</option></select>
+ <label for="title">Mata duree</label><input id="title" name="title" type="text" required maxlength="150">
+ <label for="body">Ibsa yaada kee</label><textarea id="body" name="body" rows="6" required></textarea>
+ <label for="files">Ragaa (suuraa ykn PDF, hanga 3)</label><input id="files" name="files" type="file" multiple accept="image/*,.pdf">
+ <label class="check" style="margin-top:1rem"><input type="checkbox" name="anonymous" id="anon"> Maqaa koo dhoksuu barbaada</label>
+ <div id="contact"><div class="row"><div><label for="nm">Maqaa</label><input id="nm" name="name" type="text"></div><div><label for="ph">Bilbila</label><input id="ph" name="phone" type="text"></div></div>
+ <label for="em">Email</label><input id="em" name="email" type="email"></div>
+ <button class="go" type="submit">Yaada dhiyeessi</button>
+ <div id="res" aria-live="polite"></div>
+</form></section></div>
+<script src="app.js"></script></body></html>

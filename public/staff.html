@@ -1,0 +1,37 @@
+<!doctype html><html lang="om"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Hoggansaa</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><strong>Dashboard Yaada Uummataa</strong><span><a href="/">Fuula uummataa</a> <a href="#" id="out" hidden>Ba’i</a></span></header>
+<div class="wrap">
+<form id="lg" style="max-width:380px"><label for="u">Maqaa fayyadamaa</label><input id="u" type="text" required>
+<label for="p">Jecha icciitii</label><input id="p" type="password" required><button class="go">Seeni</button><div id="le"></div></form>
+<div id="app" hidden><h1 id="who" style="font-size:1.4rem"></h1>
+<div class="panel scroll"><table id="t"></table></div><div id="d" class="panel" hidden style="margin-top:1rem"></div></div></div>
+<script>
+const $=s=>document.querySelector(s);let tok=sessionStorage.tok;
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api=(u,o={})=>fetch(u,{...o,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok}}).then(async r=>{const d=await r.json();if(!r.ok)throw d;return d});
+const ST={new:'Haaraa',in_review:'Ilaalamaa',responded:'Deebii',closed:'Cufame',escalated:'Ol-guddifame'};
+const K={encouragement:'Jajjabina',appreciation:'Galata',complaint:'Komii',improvement:'Fooyya’iinsa'};
+const T={office:'Waajjira',staff:'Hojjetaa',team_leader:'Team Leader',office_head:'Hogganaa'};
+$('#lg').onsubmit=async e=>{e.preventDefault();
+ try{const r=await fetch('/api/staff/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('#u').value,password:$('#p').value})});
+ const d=await r.json();if(!r.ok)throw d;sessionStorage.tok=tok=d.token;sessionStorage.who=d.name+' ('+d.role+')';start()}catch(x){$('#le').innerHTML=`<div class="msg">${esc(x.error)}</div>`}};
+$('#out').onclick=()=>{sessionStorage.clear();location.reload()};
+async function start(){if(!tok)return;$('#lg').hidden=true;$('#app').hidden=false;$('#out').hidden=false;$('#who').textContent=sessionStorage.who;
+ try{const l=await api('/api/staff/feedback');
+ $('#t').innerHTML='<tr><th>Lakk.</th><th>Waajjira</th><th>Gosa</th><th>Irratti</th><th>Mata duree</th><th>Haala</th><th>Yeroo</th></tr>'+
+ l.map(f=>`<tr class="click" data-id="${f.id}"><td>${f.tracking_no}</td><td>${esc(f.office)}</td><td>${K[f.kind]}</td><td>${T[f.target_type]}</td><td>${esc(f.title)}</td><td><span class="tag">${ST[f.status]||f.status}</span></td><td>${new Date(f.created_at).toLocaleDateString()}</td></tr>`).join('')||'<tr><td>Yaadni hin jiru.</td></tr>';
+ document.querySelectorAll('tr.click').forEach(r=>r.onclick=()=>show(r.dataset.id))}catch{sessionStorage.clear();location.reload()}}
+async function show(id){const f=await api('/api/staff/feedback/'+id);const d=$('#d');d.hidden=false;
+ d.innerHTML=`<h2>${esc(f.title)}</h2><p>${esc(f.body)}</p><p class="lead">${f.anonymous?'Maqaa dhoksee ergeera.':esc([f.contact_name,f.phone,f.email].filter(Boolean).join(' · '))}</p>`+
+ f.files.map(a=>`<p><a href="#" data-f="${a.id}" data-n="${esc(a.filename)}">${esc(a.filename)}</a></p>`).join('')+
+ f.responses.map(r=>`<p><b>Deebii:</b> ${esc(r.body)}</p>`).join('')+
+ `<label for="rb">Deebii kee</label><textarea id="rb" rows="4"></textarea><label for="rs">Haala</label>
+ <select id="rs"><option value="in_review">Ilaalamaa jira</option><option value="responded">Deebii kenname</option><option value="closed">Cufame</option></select>
+ <button class="go" id="rg">Ergi</button><div id="re"></div>`;
+ d.querySelectorAll('[data-f]').forEach(a=>a.onclick=async e=>{e.preventDefault();const r=await fetch('/api/staff/file/'+a.dataset.f,{headers:{Authorization:'Bearer '+tok}});
+  const u=URL.createObjectURL(await r.blob());Object.assign(document.createElement('a'),{href:u,download:a.dataset.n}).click()});
+ $('#rg').onclick=async()=>{try{await api(`/api/staff/feedback/${id}/respond`,{method:'POST',body:JSON.stringify({body:$('#rb').value,status:$('#rs').value})});start();show(id)}
+  catch(x){$('#re').innerHTML=`<div class="msg">${esc(x.error)}</div>`}};d.scrollIntoView()}
+start();
+</script></body></html>
